@@ -1,59 +1,109 @@
 <!doctype html>
 <html>
- 
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <style>
-    /* Basic body reset */
-    body {
-        margin: 0;
-        overflow: hidden; /* Prevent scrollbars */
-        font-family: 'Arial', sans-serif;
-        background-color: #000000;/* dark background */
-        color: #fff;
-        
-    }
 
-    /* Loader styling */
-    #loader {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        font-size: 1.5rem;
-        color: #333;
-        background-color: rgba(255, 255, 255, 0.8);
-        padding: 20px 30px;
-        border-radius: 10px;
-        z-index: 1000;
-    }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Basic body reset */
+  body {
+    margin: 0;
+    /* overflow: hidden; */
+    /* Prevent scrollbars */
+    font-family: 'Arial', sans-serif;
+    background-color: #000000;
+    /* dark background */
+    color: #fff;
+
+  }
+
+  /* Loader styling */
+  #loader {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.5rem;
+    color: #333;
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 20px 30px;
+    border-radius: 10px;
+    z-index: 1000;
+  }
+  #page-wrapper {
+  position: relative;
+  z-index: 10;
+  pointer-events: auto; /* allow interaction */
+  }
+  #hero-text {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  text-align: center;
+  color: white;
+}
+
 </style>
 </head>
+
 <body>
 
-    <!-- Navbar -->
-    <div id="navbar"></div>
-    
-    <!-- Model container -->
-    <!-- Loader -->
-    <div id="loader">Loading Lippan Art...</div>
-    <script>
-      setTimeout(function() {
-        const loaderDiv = document.getElementById('loader');
-        if (loaderDiv && loaderDiv.parentNode) {
-          loaderDiv.parentNode.removeChild(loaderDiv);
-        }
-      }, 600);
+  <!-- Navbar -->
+  <div id="navbar"></div>
 
-      </script>
-      <!-- <div id="three-container" 
-       style="width: 600px; height: 400px; margin: 20px auto; border: 2px solid #444;">
-      </div> -->
-      <div id="three-container" class="fixed top-0 left-0 w-full h-full -z-10"></div>
+   <!-- Overlay text on model -->
+  <div id="hero-text" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20 text-center opacity-0 pointer-events-none">
+    <h1 class="text-5xl font-bold text-white mb-4">Welcome to Lippan Art</h1>
+    <p class="text-xl text-gray-300">Discover our latest collections in 3D</p>
+  </div>
 
 
-<!-- Main JS script -->
-<script type="module" src="/src/main.js"></script>
+  <!-- Model container -->
+  <!-- Loader -->
+  <div id="loader">Loading Lippan Art...</div>
+ 
+  <!-- Three.js background  -->
+  <div id="three-container" class="fixed top-0 left-0 w-full h-full -z-10">
+  </div>
+
+  <!-- Page Content -->
+  <div id="page-wrapper">
+  <main id="page-content" class="relative z-10 mt-[100vh]">
+    <!-- Latest Collection will be injected here via JS -->
+  </main>
+  </div>
+
+<script>
+  const heroText = document.getElementById('hero-text');
+  const pageContent = document.getElementById('page-content');
+
+  // Smooth fade
+  heroText.style.transition = "opacity 0.5s ease";
+
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+
+    if (scrollY >= pageContent.offsetTop) {
+      // Scrolled down past Latest Collection → hide hero
+      heroText.style.opacity = 0;
+      heroText.style.pointerEvents = 'none'; // optional: don't block clicks
+    } else {
+      // Scrolled back up → show hero
+      heroText.style.opacity = 1;
+      heroText.style.pointerEvents = 'auto';
+    }
+  });
+</script> -->
+
+  
+  
+
+
+  <!-- Main JS script -->
+  <script type="module" src="/src/main.js"></script>
 </body>
+
 </html>

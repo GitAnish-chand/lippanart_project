@@ -5,7 +5,7 @@ export function createNavbar() {
   
     navbar.innerHTML = `
       <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-        <h1 class="text-xl font-bold tracking-widest">LippanArt</h1>
+        <h1 class="text-xl font-bold tracking-widest">LippanStudio</h1>
         <ul class="flex space-x-8 text-lg font-medium">
           <li><a href="#home" class="hover:text-blue-400 transition">Home</a></li>
           <li><a href="#gallery" class="hover:text-blue-400 transition">Gallery</a></li>
